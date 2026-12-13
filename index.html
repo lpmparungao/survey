@@ -162,6 +162,7 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
     <h2 tabindex="-1">Where do you want to go?</h2>
     <div class="when"><span>Saturday, December 19</span><span>I'll pick you up after work at 6:00 PM</span></div>
     <div class="opts" id="spots"></div>
+    <input type="text" id="spotOther" placeholder="Type where you want to go" maxlength="60" autocomplete="off" hidden>
     <p class="msg" id="msg1" aria-live="polite"></p>
     <div class="nav"><button class="back" type="button" data-go="0">Back</button><button class="next" id="next1" type="button">Next</button></div>
   </section>
@@ -216,12 +217,12 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KEY = 'xmas-invite-answers';
-  const A = { spot: '', color: '', colorOther: '', overnight: '', tries0: 0 };
+  const A = { spot: '', spotOther: '', color: '', colorOther: '', overnight: '', tries0: 0 };
   try { Object.assign(A, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} };
 
   const COLORS = [['Red', '#d21f3c'], ['Green', '#1f7a55'], ['White', '#ffffff'], ['Black', '#16241f'], ['Pink', '#f28bb0'], ['Blue', '#2f6fdf'], ['Beige', '#d9c2a0'], ['Another color', '']];
-  const SPOTS = ['Batangas', 'Nueva Ecija', 'Laguna', 'Parking', 'Surprise me'];
+  const SPOTS = ['Batangas', 'Nueva Ecija', 'Laguna', 'Parking', 'Surprise me', 'Other'];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
   // steps
@@ -329,14 +330,20 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
   const drawSpots = () => {
     $('spots').innerHTML = SPOTS.map(p => '<button type="button" class="chip" aria-pressed="' + (A.spot === p) + '">' + esc(p) + '</button>').join('');
     $('msg1').textContent = A.spot === 'Parking' ? 'I knew it! Our favorite spot.' : '';
+    $('spotOther').hidden = A.spot !== 'Other';
   };
   $('spots').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     A.spot = b.textContent; save(); drawSpots();
     if (A.spot === 'Parking') burst();
+    if (A.spot === 'Other') $('spotOther').focus();
   });
+  $('spotOther').value = A.spotOther;
+  $('spotOther').addEventListener('input', e => { A.spotOther = e.target.value; save(); $('msg1').textContent = ''; });
+  const spotName = () => A.spot === 'Other' ? A.spotOther.trim() : A.spot;
   $('next1').onclick = () => {
     if (!SPOTS.includes(A.spot)) { $('msg1').textContent = 'Choose where you want to go.'; return; }
+    if (!spotName()) { $('msg1').textContent = 'Type where you want to go.'; return; }
     show(2);
   };
   drawSpots();
@@ -382,7 +389,7 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
     const rows = [
       ['When', 'Saturday, December 19'],
       ['Pick-up', '6:00 PM, after your work'],
-      ['Where', A.spot],
+      ['Where', spotName()],
       ['We wear', colorName()],
       ['Performing', 'Yes, a song'],
       ['Overnight', A.overnight === 'yes' ? 'Yes, I can stay' : 'No, going home']
