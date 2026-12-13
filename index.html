@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas date invite</title>
-<meta name="claude:search" content="A playful invitation to a cozy Christmas date on Saturday, December 19. It first asks the guest for their name and turns away anyone who is not the invited person. The No button runs away while Yes grows, then four short questions let the guest choose where to go, pick a matching outfit color, agree to perform and say whether they can stay overnight. Ends with a summary sent to the host as a notification. Set on a snowy night scene with a decorated tree, presents and a lit cottage.">
+<meta name="claude:search" content="A playful invitation to a cozy Christmas date on Saturday, December 19. It first asks the guest for their name and turns away anyone who is not the invited person. The No button runs away while Yes grows, then five short questions let the guest choose where to go, pick a matching outfit color, say whether they are up for drinks, agree to perform and say whether they can stay overnight. Ends with a summary sent to the host as a notification. Set on a snowy night scene with a decorated tree, presents and a lit cottage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -158,7 +158,7 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
 
   <section class="card" id="s1" hidden>
     <p class="great">Great! Help me plan the program for that day.</p>
-    <p class="step">1 of 4</p>
+    <p class="step">1 of 5</p>
     <h2 tabindex="-1">Where do you want to go?</h2>
     <div class="when"><span>Saturday, December 19</span><span>I'll pick you up after work at 6:00 PM</span></div>
     <div class="opts" id="spots"></div>
@@ -168,7 +168,7 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
   </section>
 
   <section class="card" id="s2" hidden>
-    <p class="step">2 of 4</p>
+    <p class="step">2 of 5</p>
     <h2 tabindex="-1">What color should we wear?</h2>
     <p class="sub">Let's match that day. You pick, I'll follow.</p>
     <div class="opts" id="colors"></div>
@@ -177,18 +177,27 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
     <div class="nav"><button class="back" type="button" data-go="1">Back</button><button class="next" id="next2" type="button">Next</button></div>
   </section>
 
+  <section class="card" id="sd" hidden>
+    <p class="step">3 of 5</p>
+    <h2 tabindex="-1">Are you up for drinks?</h2>
+    <p class="sub">No pressure. Whatever you're comfortable with.</p>
+    <div class="opts" id="drinks"></div>
+    <p class="msg" id="msgD" aria-live="polite"></p>
+    <div class="nav"><button class="back" type="button" data-go="2">Back</button><button class="next" id="nextD" type="button">Next</button></div>
+  </section>
+
   <section class="card" id="s3" hidden>
-    <p class="step">3 of 4</p>
+    <p class="step">4 of 5</p>
     <h2 tabindex="-1">Are you going to perform?</h2>
     <p class="sub">A song, by any chance? Just for me.</p>
     <div class="btns">
       <button class="yes" id="yes3" type="button">Yes</button>
     </div>
-    <div class="nav"><button class="back" type="button" data-go="2">Back</button><span></span></div>
+    <div class="nav"><button class="back" type="button" data-go="d">Back</button><span></span></div>
   </section>
 
   <section class="card" id="s4" hidden>
-    <p class="step">4 of 4</p>
+    <p class="step">5 of 5</p>
     <h2 tabindex="-1">Are you allowed to stay overnight?</h2>
     <p class="sub">Totally your call. Whatever the answer is, it's respected.</p>
     <div class="btns">
@@ -217,7 +226,7 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KEY = 'xmas-invite-answers';
-  const A = { spot: '', spotOther: '', color: '', colorOther: '', overnight: '', tries0: 0 };
+  const A = { drink: '', spot: '', spotOther: '', color: '', colorOther: '', overnight: '', tries0: 0 };
   try { Object.assign(A, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} };
 
@@ -234,7 +243,7 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
     scrollTo(0, 0);
     $('s' + i).querySelector('h1,h2').focus({ preventScroll: true });
   };
-  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(+b.dataset.go));
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
 
   // every answer is sent to my phone through ntfy.sh
   const TOPIC = 'xmas-bec8de215423c423';
@@ -365,9 +374,30 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
   $('next2').onclick = () => {
     if (!A.color) { $('msg2').textContent = 'Pick a color for us.'; return; }
     if (!colorName()) { $('msg2').textContent = 'Type the color you have in mind.'; return; }
-    show(3);
+    show('d');
   };
   drawColors();
+
+  // step 3: drinks, any answer is fine
+  const DRINKS = [
+    ['Yes, let\'s drink', 'Cheers to that!'],
+    ['Just a little', 'A little it is. We\'ll take it slow.'],
+    ['No drinks for me', 'No problem at all. I\'ll find us something good without alcohol.']
+  ];
+  const drawDrinks = () => {
+    $('drinks').innerHTML = DRINKS.map(([d]) => '<button type="button" class="chip" aria-pressed="' + (A.drink === d) + '">' + esc(d) + '</button>').join('');
+    const r = DRINKS.find(([d]) => d === A.drink);
+    $('msgD').textContent = r ? r[1] : '';
+  };
+  $('drinks').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    A.drink = b.textContent; save(); drawDrinks();
+  });
+  $('nextD').onclick = () => {
+    if (!DRINKS.some(([d]) => d === A.drink)) { $('msgD').textContent = 'Pick one, any answer is okay.'; return; }
+    show(3);
+  };
+  drawDrinks();
 
   // step 2: perform, yes is the only answer
   $('yes3').onclick = () => { burst(); show(4); };
@@ -391,6 +421,7 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
       ['Pick-up', '6:00 PM, after your work'],
       ['Where', spotName()],
       ['We wear', colorName()],
+      ['Drinks', A.drink],
       ['Performing', 'Yes, a song'],
       ['Overnight', A.overnight === 'yes' ? 'Yes, I can stay' : 'No, going home']
     ];
