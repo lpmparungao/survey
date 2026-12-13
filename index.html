@@ -4,40 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas party invite</title>
-<meta name="claude:search" content="A playful Christmas party invitation that asks the visitor to come to a Christmas party. The No button runs away and changes its words while the Yes button grows, so the only possible answer is yes. Set on a snowy night scene with a decorated tree, presents and a lit cottage, with a snowflake celebration on yes.">
+<meta name="claude:search" content="A playful Christmas party invitation for Saturday, December 19. It first asks the guest for their name and turns away anyone who is not the invited person. The No button runs away while Yes grows, then a few short questions let the guest pick the day's plans, choose a province to visit, agree to perform and say whether they can stay overnight. Ends with a summary that is sent to the host as a notification and can also be copied. Set on a snowy night scene with a decorated tree, presents and a lit cottage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--sky1:#08261d;--sky2:#14503c;--red:#d21f3c;--red2:#9e1028;--gold:#f6c64a;--snow:#f4f8f6;--ink:#fff}
+:root{color-scheme:dark;--sky2:#14503c;--red:#d21f3c;--red2:#9e1028;--pine:#1f7a55;--gold:#f6c64a;--snow:#f4f8f6;--mute:#5a6b65;--ink:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:linear-gradient(#061d16,var(--sky2) 70%);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden;position:relative}
+body{margin:0;background:linear-gradient(#061d16,var(--sky2) 70%);background-attachment:fixed;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #scene{position:fixed;left:0;right:0;bottom:0;width:100%;height:58%;z-index:1}
-main{position:relative;z-index:3;height:100%;display:flex;align-items:flex-start;justify-content:center;padding:max(6vh,24px) 16px 0}
-.card{width:min(560px,100%);background:var(--snow);color:#16241f;border-radius:28px;padding:clamp(24px,5vw,40px);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 -6px 0 #dfe8e4;position:relative}
+main{position:relative;z-index:3;min-height:100%;display:flex;align-items:flex-start;justify-content:center;padding:max(6vh,28px) 16px 40px}
+.card{width:min(580px,100%);background:var(--snow);color:#16241f;border-radius:28px;padding:clamp(24px,5vw,40px);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 -6px 0 #dfe8e4;position:relative}
 .card::before{content:"";position:absolute;left:50%;top:-18px;width:64px;height:36px;transform:translateX(-50%);background:radial-gradient(circle at 30% 50%,var(--red) 0 13px,transparent 14px),radial-gradient(circle at 70% 50%,var(--red) 0 13px,transparent 14px),radial-gradient(circle at 50% 55%,var(--red2) 0 9px,transparent 10px)}
-.to{margin:0 0 4px;font-weight:700;color:#5a6b65}
-h1{font:700 clamp(36px,7vw,54px)/1.05 "Mountains of Christmas",Georgia,serif;margin:0 0 12px;color:var(--red2)}
-p.sub{margin:0 auto 26px;max-width:40ch;color:#33433d}
+.to{margin:0 0 4px;font-weight:800;color:var(--mute);font-size:19px}
+h1,h2{font:700 clamp(36px,7vw,54px)/1.05 "Mountains of Christmas",Georgia,serif;margin:0 0 12px;color:var(--red2);outline:0}
+h2{font-size:clamp(32px,6vw,44px)}
+p.sub{margin:0 auto 24px;max-width:40ch;color:#33433d}
+.step{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--mute)}
 .btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:64px}
 button{font:800 18px/1 Nunito,system-ui,sans-serif;border:0;border-radius:999px;min-height:48px;padding:14px 30px;cursor:pointer;transition:transform .18s ease,font-size .25s ease,padding .25s ease}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#yes{background:var(--red);color:#fff;box-shadow:0 6px 0 var(--red2)}
-#yes:hover{transform:translateY(-2px)}
-#yes:active{transform:translateY(3px);box-shadow:0 3px 0 var(--red2)}
-#no{background:#dfe8e4;color:#33433d;white-space:nowrap}
-#no.loose{position:fixed;z-index:5;transition:left .22s ease,top .22s ease,transform .2s ease}
-.msg{min-height:1.6em;margin:18px 0 0;font-weight:700;color:var(--red2)}
-.done h1{color:#0f5a40}
-.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 0}
-.details div{background:#e9f0ed;border-radius:16px;padding:12px 8px}
-.details b{display:block;font-size:13px;color:#5a6b65;font-weight:700}
-.details span{font-weight:800}
-.hint{font-size:13px;color:#5a6b65;margin:14px 0 0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.yes,.next{background:var(--red);color:#fff;box-shadow:0 6px 0 var(--red2)}
+.yes:hover,.next:hover{transform:translateY(-2px)}
+.yes:active,.next:active{transform:translateY(3px);box-shadow:0 3px 0 var(--red2)}
+.no{background:#dfe8e4;color:#33433d;white-space:nowrap}
+.no.loose{position:fixed;z-index:5;transition:left .22s ease,top .22s ease,transform .2s ease}
+.no.gave{background:var(--red);color:#fff}
+.alt{background:var(--pine);color:#fff;box-shadow:0 6px 0 #14573d}
+.msg{min-height:1.6em;margin:16px 0 0;font-weight:700;color:var(--red2)}
+.when{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px}
+.when span{background:#16241f;color:#fff;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{background:#e9f0ed;color:#16241f;font-size:16px;font-weight:700;padding:12px 18px;border:2px solid #d3e0db;box-shadow:none}
+.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+input[type=text]{width:100%;font:16px Nunito,system-ui,sans-serif;padding:13px 16px;border:2px solid #cfdcd7;border-radius:14px;background:#fff;color:#16241f;margin-top:14px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
+.back{background:none;color:var(--mute);padding:14px 8px}
+.err{min-height:1.4em;margin:10px 0 0;color:var(--red2);font-weight:700;font-size:15px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:8px 0 20px;text-align:left;border-top:2px solid #dfe8e4}
+dt,dd{padding:11px 0;border-bottom:2px solid #dfe8e4;margin:0}
+dt{color:var(--mute);font-weight:700;padding-right:16px;font-size:15px}
+dd{font-weight:800}
+textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;border:2px solid #cfdcd7;border-radius:14px;background:#fff;color:#16241f;resize:none}
+.hint{font-size:14px;color:var(--mute);margin:12px 0 0}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){button,#no.loose{transition:none}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@media(prefers-reduced-motion:reduce){button,.no.loose{transition:none}.shake{animation:none}}
 </style>
 </head>
 <body>
@@ -117,43 +132,189 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </svg>
 
 <main>
-  <section class="card" id="ask" aria-live="polite">
-    <p class="to" id="to">Hey you,</p>
-    <h1>Will you come to my Christmas party?</h1>
-    <p class="sub">Twinkly lights, too many cookies, questionable sweaters and very good company. It would not be the same without you.</p>
-    <div class="btns">
-      <button id="yes" type="button">Yes!</button>
-      <button id="no" type="button">No</button>
-    </div>
-    <p class="msg" id="msg"></p>
+  <section class="card" id="sn">
+    <h1 tabindex="-1">Hold on, who's this?</h1>
+    <p class="sub">This invitation is for one special person only. Tell me your name first.</p>
+    <form id="whoForm" autocomplete="off">
+      <input type="text" id="who" placeholder="Your name" maxlength="40" aria-label="Your name">
+      <div class="btns" style="margin-top:16px"><button class="yes" type="submit">Continue</button></div>
+    </form>
+    <p class="msg" id="msgN" aria-live="polite"></p>
   </section>
 
-  <section class="card done" id="done" hidden aria-live="polite">
-    <h1>Yay! It's a date.</h1>
-    <p class="sub" id="doneSub">I knew you'd say yes. Get your ugliest sweater ready, the details are on their way.</p>
-    <div class="details">
-      <div><b>Dress code</b><span>Festive</span></div>
-      <div><b>Bring</b><span>Yourself</span></div>
-      <div><b>Mood</b><span>Merry</span></div>
+  <section class="card" id="s0" hidden>
+    <p class="to">Hi beautiful,</p>
+    <h1 tabindex="-1">Will you come to my Christmas party?</h1>
+    <p class="sub">Saturday, December 19. Twinkly lights, too many cookies and very good company. It would not be the same without you.</p>
+    <div class="btns">
+      <button class="yes" id="yes0" type="button">Yes!</button>
+      <button class="no" id="no0" type="button">No</button>
     </div>
+    <p class="msg" id="msg0" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="s1" hidden>
+    <p class="step">1 of 4</p>
+    <h2 tabindex="-1">What should we do that day?</h2>
+    <div class="when"><span>Saturday, December 19</span><span>I'll pick you up after work at 6:00 PM</span></div>
+    <p class="sub">Pick as many as you like.</p>
+    <div class="opts" id="plans"></div>
+    <input type="text" id="planOther" placeholder="Something else? Type it here" maxlength="120" autocomplete="off">
+    <p class="err" id="err1" aria-live="polite"></p>
+    <div class="nav"><button class="back" type="button" data-go="0">Back</button><button class="next" id="next1" type="button">Next</button></div>
+  </section>
+
+  <section class="card" id="s2" hidden>
+    <p class="step">2 of 4</p>
+    <h2 tabindex="-1">Where should we go?</h2>
+    <p class="sub">Your choice.</p>
+    <div class="opts" id="places"></div>
+    <input type="text" id="placeOther" placeholder="Type the province" maxlength="60" autocomplete="off" hidden>
+    <p class="err" id="err2" aria-live="polite"></p>
+    <div class="nav"><button class="back" type="button" data-go="1">Back</button><button class="next" id="next2" type="button">Next</button></div>
+  </section>
+
+  <section class="card" id="s3" hidden>
+    <p class="step">3 of 4</p>
+    <h2 tabindex="-1">Are you going to perform?</h2>
+    <p class="sub">A song, a dance, a dramatic reading of the Noche Buena menu. Anything counts.</p>
+    <div class="btns">
+      <button class="yes" id="yes3" type="button">Yes</button>
+      <button class="no" id="no3" type="button">No</button>
+    </div>
+    <p class="msg" id="msg3" aria-live="polite"></p>
+    <div class="nav"><button class="back" type="button" data-go="2">Back</button><span></span></div>
+  </section>
+
+  <section class="card" id="s4" hidden>
+    <p class="step">4 of 4</p>
+    <h2 tabindex="-1">Are you allowed to stay overnight?</h2>
+    <p class="sub">Totally your call. Whatever the answer is, it's respected.</p>
+    <div class="btns">
+      <button class="alt" id="stayYes" type="button">Yes, I can stay</button>
+      <button class="alt" id="stayNo" type="button">No, I'll go home</button>
+    </div>
+    <div class="nav"><button class="back" type="button" data-go="3">Back</button><span></span></div>
+  </section>
+
+  <section class="card" id="s5" hidden>
+    <h2 tabindex="-1">It's a date, beautiful.</h2>
+    <p class="sub" id="stayNote"></p>
+    <dl id="sum"></dl>
+    <textarea id="out" rows="6" readonly aria-label="Your answers"></textarea>
+    <div class="btns" style="margin-top:14px">
+      <button class="yes" id="copy" type="button">Copy my answers</button>
+    </div>
+    <p class="hint" id="copied" aria-live="polite">Copy this and send it to me so I can plan.</p>
     <p class="hint" id="tries"></p>
+    <div class="nav"><button class="back" type="button" data-go="1">Change answers</button><span></span></div>
   </section>
 </main>
 
 <script>
 {
-  const yes = document.getElementById('yes');
-  const no = document.getElementById('no');
-  const msg = document.getElementById('msg');
-  const ask = document.getElementById('ask');
-  const done = document.getElementById('done');
+  const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const KEY = 'xmas-invite-answers';
+  const A = { plans: [], planOther: '', place: '', placeOther: '', overnight: '', tries0: 0, tries3: 0 };
+  try { Object.assign(A, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} };
 
-  // optional name from the link, e.g. ...#Sam
-  const nm = decodeURIComponent(location.hash.slice(1)).replace(/[-_]+/g,' ').trim();
-  if (nm) document.getElementById('to').textContent = 'Hey ' + nm + ',';
+  const PLANS = ['Dinner date', 'Christmas lights', 'Night market', 'Simbang Gabi', 'Karaoke', 'Gift shopping', 'Coffee and dessert', 'Movie', 'Surprise me'];
+  const PLACES = ['Nueva Ecija', 'Pampanga', 'Another province'];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-  const lines = [
+  // steps
+  let cur = 0;
+  const show = i => {
+    document.querySelectorAll('main > section').forEach(s => s.hidden = s.id !== 's' + i);
+    document.querySelectorAll('.no').forEach(b => { b.classList.remove('loose'); b.style.left = b.style.top = b.style.transform = ''; });
+    cur = i;
+    scrollTo(0, 0);
+    $('s' + i).querySelector('h1,h2').focus({ preventScroll: true });
+  };
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(+b.dataset.go));
+
+  // every answer is sent to my phone through ntfy.sh
+  const TOPIC = 'xmas-bec8de215423c423';
+  const send = (title, message) => {
+    try {
+      return fetch('https://ntfy.sh/', { method: 'POST', keepalive: true,
+        body: JSON.stringify({ topic: TOPIC, title, message, tags: ['christmas_tree'] }) })
+        .then(r => r.ok).catch(() => false);
+    } catch (e) { return Promise.resolve(false); }
+  };
+
+  // name check: only Nhica gets in
+  const NOPE = [
+    "I don't want you.",
+    "Sorry, I don't want you.",
+    "Still not you. I don't want you.",
+    "Who are you? I don't want you.",
+    "Nice try, but I don't want you.",
+    "I really, really don't want you.",
+    "This invite is not for you. I don't want you.",
+    "Go home, I don't want you.",
+    "Wrong person again. I don't want you.",
+    "Santa checked his list. I don't want you."
+  ];
+  let wrong = 0;
+  $('whoForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('who').value.trim();
+    if (!v) { $('msgN').textContent = 'Type your name first.'; return; }
+    if (v.toLowerCase() === 'nhica') { $('msgN').textContent = ''; send('Nhica opened the invite', 'Name typed: ' + v); show(0); return; }
+    send('Wrong name typed', 'Someone typed "' + v + '" and was turned away.');
+    $('msgN').textContent = NOPE[wrong++ % NOPE.length];
+    $('who').value = '';
+    const c = $('sn');
+    c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+  });
+
+  // a No button that will not be pressed
+  function dodger(no, yes, msg, lines, giveUp, onYes) {
+    let n = 0, last = 0, gave = false;
+    const dodge = e => {
+      if (e) e.preventDefault();
+      const t = performance.now();
+      if (gave || t - last < 350) return; // one tap fires pointer + click; count once
+      last = t;
+      if (n >= lines.length) {
+        gave = true;
+        no.textContent = giveUp[0];
+        no.classList.add('gave');
+        msg.textContent = giveUp[1];
+        return;
+      }
+      const [label, line] = lines[n++];
+      no.textContent = label;
+      msg.textContent = line;
+      yes.style.fontSize = Math.min(18 + n * 4, 46) + 'px';
+      yes.style.padding = (14 + n * 3) + 'px ' + (30 + n * 6) + 'px';
+      const r = no.getBoundingClientRect(), yr = yes.getBoundingClientRect();
+      const pad = 16, W = innerWidth - r.width - pad, H = innerHeight - r.height - pad;
+      let x, y, k = 0;
+      do {
+        x = pad + Math.random() * Math.max(W - pad, 1);
+        y = pad + Math.random() * Math.max(H - pad, 1);
+        k++;
+      } while (k < 40 && (Math.abs(x - r.left) < 120 && Math.abs(y - r.top) < 80 ||
+               x < yr.right + 20 && x + r.width > yr.left - 20 && y < yr.bottom + 20 && y + r.height > yr.top - 20));
+      no.classList.add('loose');
+      no.style.left = x + 'px';
+      no.style.top = y + 'px';
+      no.style.transform = 'scale(' + Math.max(1 - n * 0.07, 0.5) + ')';
+    };
+    no.addEventListener('pointerenter', dodge);
+    no.addEventListener('pointerdown', dodge);
+    no.addEventListener('click', e => {
+      if (!gave) return dodge(e);
+      if (performance.now() - last > 350) onYes(n);
+    });
+    yes.addEventListener('click', () => onYes(n));
+  }
+
+  dodger($('no0'), $('yes0'), $('msg0'), [
     ['Are you sure?', 'Hmm, that button seems to be broken.'],
     ['Really?', 'Wrong answer, try again.'],
     ['Think again', 'Santa is watching.'],
@@ -162,82 +323,107 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     ['Not an option', 'Saying no is on the naughty list.'],
     ['Nice try', 'You can run but you cannot hide.'],
     ['Last chance', 'Okay, I give up being subtle.']
-  ];
-  let n = 0;
+  ], ['Fine, yes', 'See? Every road leads to yes.'], n => { A.tries0 = n; save(); send('She said yes to the party', (n ? 'Tried to say no ' + n + (n === 1 ? ' time' : ' times') + ' first.' : 'Said yes on the first try.')); burst(); show(1); });
 
-  let last = 0;
-  const dodge = e => {
-    if (e) e.preventDefault();
-    const t = performance.now();
-    if (t - last < 350) return; // one tap fires pointer + click; count it once
-    last = t;
-    const [label, line] = lines[Math.min(n, lines.length - 1)];
-    n++;
-    msg.textContent = line;
-    if (n > lines.length) { // No gives up and becomes another Yes
-      no.textContent = 'Fine, yes';
-      no.style.background = 'var(--red)';
-      no.style.color = '#fff';
-      no.onclick = accept;
-      no.removeEventListener('pointerenter', dodge);
-      no.removeEventListener('pointerdown', dodge);
-      msg.textContent = 'See? Every road leads to yes.';
-      return;
-    }
-    no.textContent = label;
-    // grow yes, shrink no
-    const s = Math.min(18 + n * 4, 46);
-    yes.style.fontSize = s + 'px';
-    yes.style.padding = (14 + n * 3) + 'px ' + (30 + n * 6) + 'px';
-    no.style.transform = 'scale(' + Math.max(1 - n * 0.07, 0.5) + ')';
-    // jump somewhere else on screen
-    const r = no.getBoundingClientRect();
-    const yr = yes.getBoundingClientRect();
-    const pad = 16, W = innerWidth - r.width - pad, H = innerHeight - r.height - pad;
-    let x, y, tries = 0;
-    do {
-      x = pad + Math.random() * Math.max(W - pad, 1);
-      y = pad + Math.random() * Math.max(H - pad, 1);
-      tries++;
-    } while (tries < 30 && (Math.abs(x - r.left) < 120 && Math.abs(y - r.top) < 80 ||
-             x < yr.right + 20 && x + r.width > yr.left - 20 && y < yr.bottom + 20 && y + r.height > yr.top - 20));
-    no.classList.add('loose');
-    no.style.left = x + 'px';
-    no.style.top = y + 'px';
+  dodger($('no3'), $('yes3'), $('msg3'), [
+    ['Are you sure?', 'Your audience is waiting.'],
+    ['Really?', 'I already printed the program.'],
+    ['Just one song?', 'The karaoke machine is booked for you.'],
+    ['Please?', 'I will cheer the loudest.'],
+    ['Nope', 'No is sold out tonight.'],
+    ['Not happening', 'The stage misses you already.']
+  ], ['Okay, I\'ll perform', 'I knew you would.'], n => { A.tries3 = n; save(); burst(); show(4); });
+
+  // step 1: plans (multi)
+  const drawPlans = () => {
+    $('plans').innerHTML = PLANS.map(p => '<button type="button" class="chip" aria-pressed="' + A.plans.includes(p) + '">' + esc(p) + '</button>').join('');
+  };
+  $('plans').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const p = b.textContent;
+    A.plans = A.plans.includes(p) ? A.plans.filter(x => x !== p) : [...A.plans, p];
+    save(); drawPlans(); $('err1').textContent = '';
+  });
+  $('planOther').value = A.planOther;
+  $('planOther').addEventListener('input', e => { A.planOther = e.target.value; save(); $('err1').textContent = ''; });
+  $('next1').onclick = () => {
+    if (!A.plans.length && !A.planOther.trim()) { $('err1').textContent = 'Pick at least one, or type your own.'; return; }
+    show(2);
+  };
+  drawPlans();
+
+  // step 2: place (single, with other)
+  const drawPlaces = () => {
+    $('places').innerHTML = PLACES.map(p => '<button type="button" class="chip" aria-pressed="' + (A.place === p) + '">' + esc(p) + '</button>').join('');
+    $('placeOther').hidden = A.place !== 'Another province';
+  };
+  $('places').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    A.place = b.textContent; save(); drawPlaces(); $('err2').textContent = '';
+    if (A.place === 'Another province') $('placeOther').focus();
+  });
+  $('placeOther').value = A.placeOther;
+  $('placeOther').addEventListener('input', e => { A.placeOther = e.target.value; save(); $('err2').textContent = ''; });
+  $('next2').onclick = () => {
+    if (!A.place) { $('err2').textContent = 'Choose where you want to go.'; return; }
+    if (A.place === 'Another province' && !A.placeOther.trim()) { $('err2').textContent = 'Type the province you have in mind.'; return; }
+    show(3);
+  };
+  drawPlaces();
+
+  // step 4: overnight, either answer is fine
+  const stay = v => {
+    A.overnight = v; save(); summary(); show(5);
+    $('copied').textContent = 'Sending your answers to me...';
+    send("Nhica's answers", $('out').value + '\n' + $('tries').textContent).then(ok => {
+      $('copied').textContent = ok ? 'Your answers were sent to me. You can also copy them.'
+                                   : 'Could not send them. Copy this and send it to me so I can plan.';
+    });
+  };
+  $('stayYes').onclick = () => stay('yes');
+  $('stayNo').onclick = () => stay('no');
+
+  // summary
+  function summary() {
+    const plans = [...A.plans, A.planOther.trim()].filter(Boolean).join(', ');
+    const place = A.place === 'Another province' ? A.placeOther.trim() : A.place;
+    const rows = [
+      ['When', 'Saturday, December 19'],
+      ['Pick-up', '6:00 PM, after your work'],
+      ['Plans', plans],
+      ['Where', place],
+      ['Performing', 'Yes'],
+      ['Overnight', A.overnight === 'yes' ? 'Yes, I can stay' : 'No, going home']
+    ];
+    $('sum').innerHTML = rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('');
+    $('stayNote').textContent = A.overnight === 'yes'
+      ? 'Overnight it is. I will make sure you are comfortable.'
+      : 'No overnight, and that is completely okay. I will bring you home safe.';
+    $('out').value = 'Yes to your Christmas party!\n' + rows.map(([k, v]) => k + ': ' + v).join('\n');
+    const t = A.tries0 + A.tries3;
+    $('tries').textContent = t ? 'You tried to say no ' + t + (t === 1 ? ' time' : ' times') + '. You are still on the nice list.' : 'Not a single no. Officially on the nice list.';
+  }
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('out').value); $('copied').textContent = 'Copied. Now paste it in our chat.'; }
+    catch (e) { $('out').select(); $('copied').textContent = 'Select the text above and copy it, then send it to me.'; }
   };
 
-  no.addEventListener('pointerenter', dodge);
-  no.addEventListener('pointerdown', dodge);
-  no.onclick = dodge; // keyboard Enter / Space
-
-  function accept() {
-    no.remove();
-    ask.hidden = true;
-    done.hidden = false;
-    document.getElementById('tries').textContent =
-      n === 0 ? 'Yes on the first try. You are officially on the nice list.'
-              : 'It only took ' + n + (n === 1 ? ' try' : ' tries') + ' at saying no. You are still on the nice list.';
-    burst();
-  }
-  yes.onclick = accept;
-
   // snow + celebration canvas
-  const cv = document.getElementById('snow');
-  const cx = cv.getContext('2d');
-  let flakes = [], bits = [], dpr = 1;
+  const cv = $('snow'), cx = cv.getContext('2d');
+  let bits = [];
   const size = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = innerWidth * d; cv.height = innerHeight * d;
+    cx.setTransform(d, 0, 0, d, 0, 0);
   };
   size();
   addEventListener('resize', size);
-  const count = Math.round(Math.min(innerWidth, 1400) / 9);
-  for (let i = 0; i < count; i++) flakes.push({
+  const flakes = Array.from({ length: Math.round(Math.min(innerWidth, 1400) / 9) }, () => ({
     x: Math.random() * innerWidth, y: Math.random() * innerHeight,
     r: 1 + Math.random() * 2.6, v: .3 + Math.random() * .9, w: Math.random() * 6.28
-  });
+  }));
   const colors = ['#d21f3c', '#f6c64a', '#ffffff', '#1f7a55', '#5ab4ff'];
+  let running = false;
   function burst() {
     if (reduce) return;
     for (let i = 0; i < 160; i++) {
@@ -263,7 +449,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
       cx.fillStyle = b.c; cx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
       cx.restore();
     }
-    if (!reduce || bits.length) requestAnimationFrame(frame);
+    if (!reduce) requestAnimationFrame(frame);
   }
   frame();
 }
