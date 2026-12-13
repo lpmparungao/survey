@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas party invite</title>
-<meta name="claude:search" content="A playful Christmas party invitation for Saturday, December 19. It first asks the guest for their name and turns away anyone who is not the invited person. The No button runs away while Yes grows, then a few short questions let the guest pick the day's plans, choose a province to visit, agree to perform and say whether they can stay overnight. Ends with a summary that is sent to the host as a notification and can also be copied. Set on a snowy night scene with a decorated tree, presents and a lit cottage.">
+<meta name="claude:search" content="A playful invitation to a small Christmas celebration on Saturday, December 19. It first asks the guest for their name and turns away anyone who is not the invited person. The No button runs away while Yes grows, then three short questions let the guest choose where to go, agree to perform and say whether they can stay overnight. Ends with a summary sent to the host as a notification. Set on a snowy night scene with a decorated tree, presents and a lit cottage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -22,6 +22,7 @@ main{position:relative;z-index:3;min-height:100%;display:flex;align-items:flex-s
 h1,h2{font:700 clamp(36px,7vw,54px)/1.05 "Mountains of Christmas",Georgia,serif;margin:0 0 12px;color:var(--red2);outline:0}
 h2{font-size:clamp(32px,6vw,44px)}
 p.sub{margin:0 auto 24px;max-width:40ch;color:#33433d}
+.great{margin:0 0 14px;font-weight:800;font-size:19px;color:var(--pine)}
 .step{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--mute)}
 .btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:64px}
 button{font:800 18px/1 Nunito,system-ui,sans-serif;border:0;border-radius:999px;min-height:48px;padding:14px 30px;cursor:pointer;transition:transform .18s ease,font-size .25s ease,padding .25s ease}
@@ -144,8 +145,8 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
 
   <section class="card" id="s0" hidden>
     <p class="to">Hi beautiful,</p>
-    <h1 tabindex="-1">Will you come to my Christmas party?</h1>
-    <p class="sub">Saturday, December 19. Twinkly lights, too many cookies and very good company. It would not be the same without you.</p>
+    <h1 tabindex="-1">Are you free this Saturday to celebrate with me?</h1>
+    <p class="sub">A small Christmas party on December 19. Good food, twinkly lights and my favorite person. It won't feel like a celebration without you.</p>
     <div class="btns">
       <button class="yes" id="yes0" type="button">Yes!</button>
       <button class="no" id="no0" type="button">No</button>
@@ -154,40 +155,27 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
   </section>
 
   <section class="card" id="s1" hidden>
-    <p class="step">1 of 4</p>
-    <h2 tabindex="-1">What should we do that day?</h2>
+    <p class="great">Great! Help me plan the program for that day.</p>
+    <p class="step">1 of 3</p>
+    <h2 tabindex="-1">Where do you want to go?</h2>
     <div class="when"><span>Saturday, December 19</span><span>I'll pick you up after work at 6:00 PM</span></div>
-    <p class="sub">Pick as many as you like.</p>
-    <div class="opts" id="plans"></div>
-    <input type="text" id="planOther" placeholder="Something else? Type it here" maxlength="120" autocomplete="off">
-    <p class="err" id="err1" aria-live="polite"></p>
+    <div class="opts" id="spots"></div>
+    <p class="msg" id="msg1" aria-live="polite"></p>
     <div class="nav"><button class="back" type="button" data-go="0">Back</button><button class="next" id="next1" type="button">Next</button></div>
   </section>
 
-  <section class="card" id="s2" hidden>
-    <p class="step">2 of 4</p>
-    <h2 tabindex="-1">Where should we go?</h2>
-    <p class="sub">Your choice.</p>
-    <div class="opts" id="places"></div>
-    <input type="text" id="placeOther" placeholder="Type the province" maxlength="60" autocomplete="off" hidden>
-    <p class="err" id="err2" aria-live="polite"></p>
-    <div class="nav"><button class="back" type="button" data-go="1">Back</button><button class="next" id="next2" type="button">Next</button></div>
-  </section>
-
   <section class="card" id="s3" hidden>
-    <p class="step">3 of 4</p>
+    <p class="step">2 of 3</p>
     <h2 tabindex="-1">Are you going to perform?</h2>
     <p class="sub">A song, a dance, a dramatic reading of the Noche Buena menu. Anything counts.</p>
     <div class="btns">
       <button class="yes" id="yes3" type="button">Yes</button>
-      <button class="no" id="no3" type="button">No</button>
     </div>
-    <p class="msg" id="msg3" aria-live="polite"></p>
-    <div class="nav"><button class="back" type="button" data-go="2">Back</button><span></span></div>
+    <div class="nav"><button class="back" type="button" data-go="1">Back</button><span></span></div>
   </section>
 
   <section class="card" id="s4" hidden>
-    <p class="step">4 of 4</p>
+    <p class="step">3 of 3</p>
     <h2 tabindex="-1">Are you allowed to stay overnight?</h2>
     <p class="sub">Totally your call. Whatever the answer is, it's respected.</p>
     <div class="btns">
@@ -216,12 +204,11 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KEY = 'xmas-invite-answers';
-  const A = { plans: [], planOther: '', place: '', placeOther: '', overnight: '', tries0: 0, tries3: 0 };
+  const A = { spot: '', overnight: '', tries0: 0 };
   try { Object.assign(A, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} };
 
-  const PLANS = ['Dinner date', 'Christmas lights', 'Night market', 'Simbang Gabi', 'Karaoke', 'Gift shopping', 'Coffee and dessert', 'Movie', 'Surprise me'];
-  const PLACES = ['Nueva Ecija', 'Pampanga', 'Another province'];
+  const SPOTS = ['Batangas', 'Nueva Ecija', 'Laguna', 'Parking', 'Surprise me'];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
   // steps
@@ -323,53 +310,26 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
     ['Not an option', 'Saying no is on the naughty list.'],
     ['Nice try', 'You can run but you cannot hide.'],
     ['Last chance', 'Okay, I give up being subtle.']
-  ], ['Fine, yes', 'See? Every road leads to yes.'], n => { A.tries0 = n; save(); send('She said yes to the party', (n ? 'Tried to say no ' + n + (n === 1 ? ' time' : ' times') + ' first.' : 'Said yes on the first try.')); burst(); show(1); });
+  ], ['Fine, yes', 'See? Every road leads to yes.'], n => { A.tries0 = n; save(); send('She said yes to Saturday', (n ? 'Tried to say no ' + n + (n === 1 ? ' time' : ' times') + ' first.' : 'Said yes on the first try.')); burst(); show(1); });
 
-  dodger($('no3'), $('yes3'), $('msg3'), [
-    ['Are you sure?', 'Your audience is waiting.'],
-    ['Really?', 'I already printed the program.'],
-    ['Just one song?', 'The karaoke machine is booked for you.'],
-    ['Please?', 'I will cheer the loudest.'],
-    ['Nope', 'No is sold out tonight.'],
-    ['Not happening', 'The stage misses you already.']
-  ], ['Okay, I\'ll perform', 'I knew you would.'], n => { A.tries3 = n; save(); burst(); show(4); });
-
-  // step 1: plans (multi)
-  const drawPlans = () => {
-    $('plans').innerHTML = PLANS.map(p => '<button type="button" class="chip" aria-pressed="' + A.plans.includes(p) + '">' + esc(p) + '</button>').join('');
+  // step 1: where to go
+  const drawSpots = () => {
+    $('spots').innerHTML = SPOTS.map(p => '<button type="button" class="chip" aria-pressed="' + (A.spot === p) + '">' + esc(p) + '</button>').join('');
+    $('msg1').textContent = A.spot === 'Parking' ? 'I knew it! Our favorite spot.' : '';
   };
-  $('plans').addEventListener('click', e => {
+  $('spots').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
-    const p = b.textContent;
-    A.plans = A.plans.includes(p) ? A.plans.filter(x => x !== p) : [...A.plans, p];
-    save(); drawPlans(); $('err1').textContent = '';
+    A.spot = b.textContent; save(); drawSpots();
+    if (A.spot === 'Parking') burst();
   });
-  $('planOther').value = A.planOther;
-  $('planOther').addEventListener('input', e => { A.planOther = e.target.value; save(); $('err1').textContent = ''; });
   $('next1').onclick = () => {
-    if (!A.plans.length && !A.planOther.trim()) { $('err1').textContent = 'Pick at least one, or type your own.'; return; }
-    show(2);
-  };
-  drawPlans();
-
-  // step 2: place (single, with other)
-  const drawPlaces = () => {
-    $('places').innerHTML = PLACES.map(p => '<button type="button" class="chip" aria-pressed="' + (A.place === p) + '">' + esc(p) + '</button>').join('');
-    $('placeOther').hidden = A.place !== 'Another province';
-  };
-  $('places').addEventListener('click', e => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    A.place = b.textContent; save(); drawPlaces(); $('err2').textContent = '';
-    if (A.place === 'Another province') $('placeOther').focus();
-  });
-  $('placeOther').value = A.placeOther;
-  $('placeOther').addEventListener('input', e => { A.placeOther = e.target.value; save(); $('err2').textContent = ''; });
-  $('next2').onclick = () => {
-    if (!A.place) { $('err2').textContent = 'Choose where you want to go.'; return; }
-    if (A.place === 'Another province' && !A.placeOther.trim()) { $('err2').textContent = 'Type the province you have in mind.'; return; }
+    if (!SPOTS.includes(A.spot)) { $('msg1').textContent = 'Choose where you want to go.'; return; }
     show(3);
   };
-  drawPlaces();
+  drawSpots();
+
+  // step 2: perform, yes is the only answer
+  $('yes3').onclick = () => { burst(); show(4); };
 
   // step 4: overnight, either answer is fine
   const stay = v => {
@@ -385,13 +345,10 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
 
   // summary
   function summary() {
-    const plans = [...A.plans, A.planOther.trim()].filter(Boolean).join(', ');
-    const place = A.place === 'Another province' ? A.placeOther.trim() : A.place;
     const rows = [
       ['When', 'Saturday, December 19'],
       ['Pick-up', '6:00 PM, after your work'],
-      ['Plans', plans],
-      ['Where', place],
+      ['Where', A.spot],
       ['Performing', 'Yes'],
       ['Overnight', A.overnight === 'yes' ? 'Yes, I can stay' : 'No, going home']
     ];
@@ -399,8 +356,8 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
     $('stayNote').textContent = A.overnight === 'yes'
       ? 'Overnight it is. I will make sure you are comfortable.'
       : 'No overnight, and that is completely okay. I will bring you home safe.';
-    $('out').value = 'Yes to your Christmas party!\n' + rows.map(([k, v]) => k + ': ' + v).join('\n');
-    const t = A.tries0 + A.tries3;
+    $('out').value = 'Yes to Saturday\'s celebration!\n' + rows.map(([k, v]) => k + ': ' + v).join('\n');
+    const t = A.tries0;
     $('tries').textContent = t ? 'You tried to say no ' + t + (t === 1 ? ' time' : ' times') + '. You are still on the nice list.' : 'Not a single no. Officially on the nice list.';
   }
   $('copy').onclick = async () => {
