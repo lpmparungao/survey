@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas party invite</title>
-<meta name="claude:search" content="A playful invitation to a small Christmas celebration on Saturday, December 19. It first asks the guest for their name and turns away anyone who is not the invited person. The No button runs away while Yes grows, then four short questions let the guest choose where to go, pick a matching outfit color, agree to perform and say whether they can stay overnight. Ends with a summary sent to the host as a notification. Set on a snowy night scene with a decorated tree, presents and a lit cottage.">
+<title>Christmas date invite</title>
+<meta name="claude:search" content="A playful invitation to a cozy Christmas date on Saturday, December 19. It first asks the guest for their name and turns away anyone who is not the invited person. The No button runs away while Yes grows, then four short questions let the guest choose where to go, pick a matching outfit color, agree to perform and say whether they can stay overnight. Ends with a summary sent to the host as a notification. Set on a snowy night scene with a decorated tree, presents and a lit cottage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -147,8 +147,8 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
 
   <section class="card" id="s0" hidden>
     <p class="to">Hi beautiful,</p>
-    <h1 tabindex="-1">Are you free this Saturday to celebrate with me?</h1>
-    <p class="sub">A small Christmas party on December 19. Good food, twinkly lights and my favorite person. It won't feel like a celebration without you.</p>
+    <h1 tabindex="-1">Are you free this Saturday?</h1>
+    <p class="sub">Just you and me on December 19. A chill little Christmas date with good food, twinkly lights and no rush at all.</p>
     <div class="btns">
       <button class="yes" id="yes0" type="button">Yes!</button>
       <button class="no" id="no0" type="button">No</button>
@@ -391,7 +391,7 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
     $('stayNote').textContent = A.overnight === 'yes'
       ? 'Overnight it is. I will make sure you are comfortable.'
       : 'No overnight, and that is completely okay. I will bring you home safe.';
-    $('out').value = 'Yes to Saturday\'s celebration!\n' + rows.map(([k, v]) => k + ': ' + v).join('\n');
+    $('out').value = 'Yes to our Saturday date!\n' + rows.map(([k, v]) => k + ': ' + v).join('\n');
     const t = A.tries0;
     $('tries').textContent = t ? 'You tried to say no ' + t + (t === 1 ? ' time' : ' times') + '. You are still on the nice list.' : 'Not a single no. Officially on the nice list.';
   }
