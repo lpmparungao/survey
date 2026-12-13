@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas party invite</title>
+<meta name="claude:search" content="A playful Christmas party invitation that asks the visitor to come to a Christmas party. The No button runs away and changes its words while the Yes button grows, so the only possible answer is yes. Set on a snowy night scene with a decorated tree, presents and a lit cottage, with a snowflake celebration on yes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky1:#08261d;--sky2:#14503c;--red:#d21f3c;--red2:#9e1028;--gold:#f6c64a;--snow:#f4f8f6;--ink:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#061d16,var(--sky2) 70%);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden;position:relative}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#scene{position:fixed;left:0;right:0;bottom:0;width:100%;height:58%;z-index:1}
+main{position:relative;z-index:3;height:100%;display:flex;align-items:flex-start;justify-content:center;padding:max(6vh,24px) 16px 0}
+.card{width:min(560px,100%);background:var(--snow);color:#16241f;border-radius:28px;padding:clamp(24px,5vw,40px);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 -6px 0 #dfe8e4;position:relative}
+.card::before{content:"";position:absolute;left:50%;top:-18px;width:64px;height:36px;transform:translateX(-50%);background:radial-gradient(circle at 30% 50%,var(--red) 0 13px,transparent 14px),radial-gradient(circle at 70% 50%,var(--red) 0 13px,transparent 14px),radial-gradient(circle at 50% 55%,var(--red2) 0 9px,transparent 10px)}
+.to{margin:0 0 4px;font-weight:700;color:#5a6b65}
+h1{font:700 clamp(36px,7vw,54px)/1.05 "Mountains of Christmas",Georgia,serif;margin:0 0 12px;color:var(--red2)}
+p.sub{margin:0 auto 26px;max-width:40ch;color:#33433d}
+.btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:64px}
+button{font:800 18px/1 Nunito,system-ui,sans-serif;border:0;border-radius:999px;min-height:48px;padding:14px 30px;cursor:pointer;transition:transform .18s ease,font-size .25s ease,padding .25s ease}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#yes{background:var(--red);color:#fff;box-shadow:0 6px 0 var(--red2)}
+#yes:hover{transform:translateY(-2px)}
+#yes:active{transform:translateY(3px);box-shadow:0 3px 0 var(--red2)}
+#no{background:#dfe8e4;color:#33433d;white-space:nowrap}
+#no.loose{position:fixed;z-index:5;transition:left .22s ease,top .22s ease,transform .2s ease}
+.msg{min-height:1.6em;margin:18px 0 0;font-weight:700;color:var(--red2)}
+.done h1{color:#0f5a40}
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.details div{background:#e9f0ed;border-radius:16px;padding:12px 8px}
+.details b{display:block;font-size:13px;color:#5a6b65;font-weight:700}
+.details span{font-weight:800}
+.hint{font-size:13px;color:#5a6b65;margin:14px 0 0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){button,#no.loose{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<svg id="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fbfb4"/><stop offset="1" stop-color="#cfe2db"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe9e4"/><stop offset="1" stop-color="#eef5f2"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4eeea"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd977" stop-opacity=".8"/><stop offset="1" stop-color="#ffd977" stop-opacity="0"/></radialGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#f6b93b"/></linearGradient>
+  </defs>
+  <!-- moon -->
+  <circle cx="1040" cy="90" r="120" fill="url(#glow)" opacity=".35"/>
+  <circle cx="1040" cy="90" r="42" fill="#f8f3dc"/>
+  <circle cx="1056" cy="80" r="40" fill="#0d3a2c" opacity=".18"/>
+  <!-- far hills with pines -->
+  <path d="M0 330 C200 270 340 300 520 280 S860 250 1200 300 V600 H0Z" fill="url(#far)"/>
+  <g fill="#7fa597">
+    <path d="M120 300 l18 -52 18 52z"/><path d="M160 296 l14 -40 14 40z"/><path d="M880 270 l18 -54 18 54z"/><path d="M920 274 l13 -38 13 38z"/><path d="M560 282 l15 -44 15 44z"/>
+  </g>
+  <!-- mid hills -->
+  <path d="M0 400 C180 350 380 370 600 360 S980 330 1200 380 V600 H0Z" fill="url(#mid)"/>
+  <!-- cottage -->
+  <g transform="translate(120 300)">
+    <ellipse cx="110" cy="128" rx="140" ry="14" fill="#b9d0c8"/>
+    <rect x="20" y="50" width="180" height="78" fill="#7a3b24"/>
+    <rect x="20" y="50" width="40" height="78" fill="#5e2b19"/>
+    <path d="M0 58 L110 -10 L220 58 Z" fill="#4a1f14"/>
+    <path d="M-6 60 C30 40 70 10 110 -14 C150 10 190 40 226 60 C200 54 180 62 160 56 C140 62 120 52 100 58 C80 52 60 62 40 56 C20 62 6 54 -6 60Z" fill="#fff"/>
+    <rect x="150" y="-6" width="22" height="40" fill="#5e2b19"/><rect x="146" y="-12" width="30" height="10" rx="3" fill="#fff"/>
+    <circle cx="110" cy="90" r="70" fill="url(#glow)" opacity=".5"/>
+    <rect x="74" y="70" width="30" height="30" rx="3" fill="url(#win)"/><path d="M89 70 v30 M74 85 h30" stroke="#7a3b24" stroke-width="3"/>
+    <rect x="132" y="70" width="30" height="30" rx="3" fill="url(#win)"/><path d="M147 70 v30 M132 85 h30" stroke="#7a3b24" stroke-width="3"/>
+    <rect x="30" y="84" width="22" height="44" rx="2" fill="#2c120b"/>
+    <circle cx="41" cy="72" r="9" fill="none" stroke="#1f7a55" stroke-width="5"/><circle cx="41" cy="64" r="3" fill="#d21f3c"/>
+    <path d="M24 50 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0" fill="none" stroke="#3b2a20" stroke-width="1.5"/>
+    <g fill="#ffd977"><circle cx="32" cy="56" r="3"/><circle cx="64" cy="56" r="3" fill="#ff6b6b"/><circle cx="96" cy="56" r="3"/><circle cx="128" cy="56" r="3" fill="#7fe0b0"/><circle cx="160" cy="56" r="3"/><circle cx="192" cy="56" r="3" fill="#ff6b6b"/></g>
+  </g>
+  <!-- near snow -->
+  <path d="M0 470 C220 430 420 460 640 450 S1000 420 1200 450 V600 H0Z" fill="url(#near)"/>
+  <!-- tree -->
+  <g transform="translate(900 120)">
+    <ellipse cx="80" cy="356" rx="150" ry="16" fill="#c9dbd4"/>
+    <rect x="68" y="300" width="26" height="54" fill="#5e2b19"/>
+    <path d="M80 0 C60 60 10 110 -20 130 C20 128 40 124 60 120 C30 170 -10 210 -50 230 C0 228 30 222 50 218 C10 260 -40 290 -80 310 C20 312 140 312 240 310 C200 290 150 260 110 218 C130 222 160 228 210 230 C170 210 130 170 100 120 C120 124 140 128 180 130 C150 110 100 60 80 0Z" fill="#1f7a55"/>
+    <path d="M80 0 C100 60 150 110 180 130 C140 128 120 124 100 120 C130 170 170 210 210 230 C160 228 130 222 110 218 C150 260 200 290 240 310 C180 311 120 312 80 312Z" fill="#14573d"/>
+    <path d="M-20 130 C20 128 40 124 60 120 M-50 230 C0 228 30 222 50 218 M-80 310 C20 312 140 312 240 310" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>
+    <path d="M10 118 Q80 150 160 116 M-30 214 Q80 262 190 214" stroke="#f6c64a" stroke-width="4" fill="none"/>
+    <g>
+      <circle cx="40" cy="160" r="10" fill="#d21f3c"/><circle cx="120" cy="170" r="10" fill="#f6c64a"/><circle cx="84" cy="80" r="8" fill="#5ab4ff"/>
+      <circle cx="0" cy="260" r="11" fill="#f6c64a"/><circle cx="70" cy="250" r="11" fill="#5ab4ff"/><circle cx="150" cy="262" r="11" fill="#d21f3c"/><circle cx="200" cy="288" r="9" fill="#f6c64a"/><circle cx="-40" cy="292" r="9" fill="#d21f3c"/>
+      <g fill="#fff" opacity=".6"><circle cx="36" cy="156" r="3"/><circle cx="116" cy="166" r="3"/><circle cx="-4" cy="256" r="3"/><circle cx="66" cy="246" r="3"/><circle cx="146" cy="258" r="3"/></g>
+    </g>
+    <circle cx="80" cy="0" r="40" fill="url(#glow)"/>
+    <path d="M80 -26 l7 18 19 1 -15 12 5 19 -16 -11 -16 11 5 -19 -15 -12 19 -1z" fill="#f6c64a"/>
+  </g>
+  <!-- presents -->
+  <g transform="translate(760 420)">
+    <rect x="0" y="20" width="70" height="56" rx="4" fill="#d21f3c"/><rect x="0" y="20" width="24" height="56" fill="#9e1028" opacity=".5"/><rect x="30" y="20" width="10" height="56" fill="#f6c64a"/><rect x="-4" y="12" width="78" height="14" rx="3" fill="#e63a55"/><path d="M35 12 c-14 -18 -28 -6 -14 0 M35 12 c14 -18 28 -6 14 0" stroke="#f6c64a" stroke-width="5" fill="none"/>
+    <rect x="80" y="40" width="54" height="36" rx="4" fill="#f4f8f6"/><rect x="103" y="40" width="8" height="36" fill="#1f7a55"/><rect x="76" y="34" width="62" height="10" rx="3" fill="#fff"/>
+  </g>
+  <g transform="translate(1110 446)">
+    <rect x="0" y="0" width="60" height="50" rx="4" fill="#f6c64a"/><rect x="26" y="0" width="8" height="50" fill="#d21f3c"/><rect x="-4" y="-8" width="68" height="12" rx="3" fill="#ffd977"/>
+  </g>
+  <!-- snowman -->
+  <g transform="translate(560 404)">
+    <ellipse cx="40" cy="108" rx="60" ry="10" fill="#cddfd8"/>
+    <circle cx="40" cy="76" r="36" fill="#fff"/><circle cx="40" cy="30" r="25" fill="#fff"/>
+    <path d="M40 30 m-25 0 a25 25 0 0 0 50 0" fill="#e4eeea" opacity=".7"/>
+    <circle cx="32" cy="24" r="3" fill="#16241f"/><circle cx="48" cy="24" r="3" fill="#16241f"/><path d="M40 32 l18 4 -18 2z" fill="#f08a24"/>
+    <path d="M16 48 h48 v10 h-48z" fill="#d21f3c"/><rect x="48" y="52" width="10" height="26" rx="3" fill="#9e1028"/>
+    <circle cx="40" cy="70" r="3" fill="#16241f"/><circle cx="40" cy="86" r="3" fill="#16241f"/>
+    <path d="M6 66 l-30 -22 M74 66 l30 -22" stroke="#5e2b19" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
+
+<main>
+  <section class="card" id="ask" aria-live="polite">
+    <p class="to" id="to">Hey you,</p>
+    <h1>Will you come to my Christmas party?</h1>
+    <p class="sub">Twinkly lights, too many cookies, questionable sweaters and very good company. It would not be the same without you.</p>
+    <div class="btns">
+      <button id="yes" type="button">Yes!</button>
+      <button id="no" type="button">No</button>
+    </div>
+    <p class="msg" id="msg"></p>
+  </section>
+
+  <section class="card done" id="done" hidden aria-live="polite">
+    <h1>Yay! It's a date.</h1>
+    <p class="sub" id="doneSub">I knew you'd say yes. Get your ugliest sweater ready, the details are on their way.</p>
+    <div class="details">
+      <div><b>Dress code</b><span>Festive</span></div>
+      <div><b>Bring</b><span>Yourself</span></div>
+      <div><b>Mood</b><span>Merry</span></div>
+    </div>
+    <p class="hint" id="tries"></p>
+  </section>
+</main>
+
+<script>
+{
+  const yes = document.getElementById('yes');
+  const no = document.getElementById('no');
+  const msg = document.getElementById('msg');
+  const ask = document.getElementById('ask');
+  const done = document.getElementById('done');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // optional name from the link, e.g. ...#Sam
+  const nm = decodeURIComponent(location.hash.slice(1)).replace(/[-_]+/g,' ').trim();
+  if (nm) document.getElementById('to').textContent = 'Hey ' + nm + ',';
+
+  const lines = [
+    ['Are you sure?', 'Hmm, that button seems to be broken.'],
+    ['Really?', 'Wrong answer, try again.'],
+    ['Think again', 'Santa is watching.'],
+    ['Pretty please?', 'There will be hot chocolate.'],
+    ['Nope', 'The elves have rejected your request.'],
+    ['Not an option', 'Saying no is on the naughty list.'],
+    ['Nice try', 'You can run but you cannot hide.'],
+    ['Last chance', 'Okay, I give up being subtle.']
+  ];
+  let n = 0;
+
+  let last = 0;
+  const dodge = e => {
+    if (e) e.preventDefault();
+    const t = performance.now();
+    if (t - last < 350) return; // one tap fires pointer + click; count it once
+    last = t;
+    const [label, line] = lines[Math.min(n, lines.length - 1)];
+    n++;
+    msg.textContent = line;
+    if (n > lines.length) { // No gives up and becomes another Yes
+      no.textContent = 'Fine, yes';
+      no.style.background = 'var(--red)';
+      no.style.color = '#fff';
+      no.onclick = accept;
+      no.removeEventListener('pointerenter', dodge);
+      no.removeEventListener('pointerdown', dodge);
+      msg.textContent = 'See? Every road leads to yes.';
+      return;
+    }
+    no.textContent = label;
+    // grow yes, shrink no
+    const s = Math.min(18 + n * 4, 46);
+    yes.style.fontSize = s + 'px';
+    yes.style.padding = (14 + n * 3) + 'px ' + (30 + n * 6) + 'px';
+    no.style.transform = 'scale(' + Math.max(1 - n * 0.07, 0.5) + ')';
+    // jump somewhere else on screen
+    const r = no.getBoundingClientRect();
+    const yr = yes.getBoundingClientRect();
+    const pad = 16, W = innerWidth - r.width - pad, H = innerHeight - r.height - pad;
+    let x, y, tries = 0;
+    do {
+      x = pad + Math.random() * Math.max(W - pad, 1);
+      y = pad + Math.random() * Math.max(H - pad, 1);
+      tries++;
+    } while (tries < 30 && (Math.abs(x - r.left) < 120 && Math.abs(y - r.top) < 80 ||
+             x < yr.right + 20 && x + r.width > yr.left - 20 && y < yr.bottom + 20 && y + r.height > yr.top - 20));
+    no.classList.add('loose');
+    no.style.left = x + 'px';
+    no.style.top = y + 'px';
+  };
+
+  no.addEventListener('pointerenter', dodge);
+  no.addEventListener('pointerdown', dodge);
+  no.onclick = dodge; // keyboard Enter / Space
+
+  function accept() {
+    no.remove();
+    ask.hidden = true;
+    done.hidden = false;
+    document.getElementById('tries').textContent =
+      n === 0 ? 'Yes on the first try. You are officially on the nice list.'
+              : 'It only took ' + n + (n === 1 ? ' try' : ' tries') + ' at saying no. You are still on the nice list.';
+    burst();
+  }
+  yes.onclick = accept;
+
+  // snow + celebration canvas
+  const cv = document.getElementById('snow');
+  const cx = cv.getContext('2d');
+  let flakes = [], bits = [], dpr = 1;
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  size();
+  addEventListener('resize', size);
+  const count = Math.round(Math.min(innerWidth, 1400) / 9);
+  for (let i = 0; i < count; i++) flakes.push({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: 1 + Math.random() * 2.6, v: .3 + Math.random() * .9, w: Math.random() * 6.28
+  });
+  const colors = ['#d21f3c', '#f6c64a', '#ffffff', '#1f7a55', '#5ab4ff'];
+  function burst() {
+    if (reduce) return;
+    for (let i = 0; i < 160; i++) {
+      const a = Math.random() * 6.28, sp = 3 + Math.random() * 7;
+      bits.push({ x: innerWidth / 2, y: innerHeight * .35, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4,
+        c: colors[i % colors.length], s: 4 + Math.random() * 6, rot: Math.random() * 6.28, life: 160 + Math.random() * 60 });
+    }
+  }
+  function frame() {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    cx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) {
+      if (!reduce) {
+        f.y += f.v; f.w += .01; f.x += Math.sin(f.w) * .4;
+        if (f.y > innerHeight + 4) { f.y = -4; f.x = Math.random() * innerWidth; }
+      }
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill();
+    }
+    bits = bits.filter(b => b.life-- > 0 && b.y < innerHeight + 20);
+    for (const b of bits) {
+      b.vy += .18; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.rot += .1;
+      cx.save(); cx.translate(b.x, b.y); cx.rotate(b.rot);
+      cx.fillStyle = b.c; cx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
+      cx.restore();
+    }
+    if (!reduce || bits.length) requestAnimationFrame(frame);
+  }
+  frame();
+}
+</script>
+</body>
+</html>
