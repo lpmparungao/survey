@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas date invite</title>
-<meta name="claude:search" content="A playful invitation to a cozy Christmas date on Saturday, December 19. It first asks the guest for their name and turns away anyone who is not the invited person. The No button runs away while Yes grows, then five short questions let the guest choose where to go, pick a matching outfit color, say whether they are up for drinks, agree to perform and say whether they can stay overnight, with an offer to meet again on Sunday, December 20 at a time they pick if not. Ends with a summary sent to the host as a notification. Set on a snowy night scene with a decorated tree, presents and a lit cottage.">
+<meta name="claude:search" content="A playful invitation to a cozy Christmas date on Saturday, December 19. It first asks the guest for their name and turns away anyone who is not the invited person. The No button runs away while Yes grows, then five short questions let the guest choose where to go, pick a matching outfit color, say whether they are up for drinks, agree to perform and say whether they can stay overnight, with an offer to move the date to Sunday, December 20 at a time they pick if not. Ends with a summary sent to the host as a notification. Set on a snowy night scene with a decorated tree, presents and a lit cottage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -210,17 +210,17 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
   </section>
 
   <section class="card" id="su" hidden>
-    <h2 tabindex="-1">How about Sunday, December 20 instead?</h2>
-    <p class="sub">No overnight is totally okay. If you're free, we can continue the date the next day.</p>
+    <h2 tabindex="-1">Should we move our date to Sunday, December 20?</h2>
+    <p class="sub">No overnight is totally okay. If Sunday works better for you, we can have our date then instead.</p>
     <div class="btns">
-      <button class="alt" id="sunYes" type="button">Yes, let's do Sunday</button>
-      <button class="alt" id="sunNo" type="button">Saturday is enough</button>
+      <button class="alt" id="sunYes" type="button">Sunday's better</button>
+      <button class="alt" id="sunNo" type="button">Saturday's good</button>
     </div>
     <div class="nav"><button class="back" type="button" data-go="4">Back</button><span></span></div>
   </section>
 
   <section class="card" id="st" hidden>
-    <h2 tabindex="-1">What time on Sunday?</h2>
+    <h2 tabindex="-1">What time should I pick you up on Sunday?</h2>
     <div class="when"><span>Sunday, December 20</span></div>
     <div class="opts" id="times"></div>
     <label class="tl" for="sunCustom">Or pick your own time</label>
@@ -460,22 +460,22 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
 
   // summary
   function summary() {
+    const sun = A.overnight === 'no' && A.sunday === 'yes';
     const rows = [
-      ['When', 'Saturday, December 19'],
-      ['Pick-up', '6:00 PM, after your work'],
+      ['When', sun ? 'Sunday, December 20' : 'Saturday, December 19'],
+      ['Pick-up', sun ? A.sunTime : '6:00 PM, after your work'],
       ['Where', spotName()],
       ['We wear', colorName()],
       ['Drinks', A.drink],
       ['Performing', 'Yes, a song'],
       ['Overnight', A.overnight === 'yes' ? 'Yes, I can stay' : 'No, going home']
     ];
-    if (A.overnight === 'no') rows.push(['Sunday, Dec 20', A.sunday === 'yes' ? 'Yes, at ' + A.sunTime : 'No, Saturday is enough']);
     $('sum').innerHTML = rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('');
     $('stayNote').textContent = A.overnight === 'yes'
       ? 'Overnight it is. I will make sure you are comfortable.'
-      : 'No overnight, and that is completely okay. I will bring you home safe.' +
-        (A.sunday === 'yes' ? ' See you again on Sunday at ' + A.sunTime + '.' : '');
-    $('out').value = 'Yes to our Saturday date!\n' + rows.map(([k, v]) => k + ': ' + v).join('\n');
+      : sun ? 'Sunday it is. I will pick you up on December 20 at ' + A.sunTime + ', and bring you home safe.'
+            : 'No overnight, and that is completely okay. I will bring you home safe.';
+    $('out').value = 'Yes to our ' + (sun ? 'Sunday' : 'Saturday') + ' date!\n' + rows.map(([k, v]) => k + ': ' + v).join('\n');
     const t = A.tries0;
     $('tries').textContent = t ? 'You tried to say no ' + t + (t === 1 ? ' time' : ' times') + '. You are still on the nice list.' : 'Not a single no. Officially on the nice list.';
   }
