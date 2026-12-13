@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas date invite</title>
-<meta name="claude:search" content="A playful invitation to a cozy Christmas date on Saturday, December 19. It first asks the guest for their name and turns away anyone who is not the invited person. The No button runs away while Yes grows, then five short questions let the guest choose where to go, pick a matching outfit color, say whether they are up for drinks, agree to perform and say whether they can stay overnight. Ends with a summary sent to the host as a notification. Set on a snowy night scene with a decorated tree, presents and a lit cottage.">
+<meta name="claude:search" content="A playful invitation to a cozy Christmas date on Saturday, December 19. It first asks the guest for their name and turns away anyone who is not the invited person. The No button runs away while Yes grows, then five short questions let the guest choose where to go, pick a matching outfit color, say whether they are up for drinks, agree to perform and say whether they can stay overnight, with an offer to meet again on Sunday, December 20 at a time they pick if not. Ends with a summary sent to the host as a notification. Set on a snowy night scene with a decorated tree, presents and a lit cottage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -24,6 +24,8 @@ h2{font-size:clamp(32px,6vw,44px)}
 p.sub{margin:0 auto 24px;max-width:40ch;color:#33433d}
 .dot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:-2px;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25)}
 .chip[aria-pressed=true] .dot{box-shadow:0 0 0 2px #fff}
+.tl{display:block;margin:18px 0 0;font-size:15px;font-weight:700;color:var(--mute)}
+input[type=time]{font:16px Nunito,system-ui,sans-serif;padding:11px 14px;border:2px solid #cfdcd7;border-radius:14px;background:#fff;color:#16241f;margin-top:8px;min-height:48px;color-scheme:light}
 .great{margin:0 0 14px;font-weight:800;font-size:19px;color:var(--pine)}
 .step{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--mute)}
 .btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:64px}
@@ -207,6 +209,26 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
     <div class="nav"><button class="back" type="button" data-go="3">Back</button><span></span></div>
   </section>
 
+  <section class="card" id="su" hidden>
+    <h2 tabindex="-1">How about Sunday, December 20 instead?</h2>
+    <p class="sub">No overnight is totally okay. If you're free, we can continue the date the next day.</p>
+    <div class="btns">
+      <button class="alt" id="sunYes" type="button">Yes, let's do Sunday</button>
+      <button class="alt" id="sunNo" type="button">Saturday is enough</button>
+    </div>
+    <div class="nav"><button class="back" type="button" data-go="4">Back</button><span></span></div>
+  </section>
+
+  <section class="card" id="st" hidden>
+    <h2 tabindex="-1">What time on Sunday?</h2>
+    <div class="when"><span>Sunday, December 20</span></div>
+    <div class="opts" id="times"></div>
+    <label class="tl" for="sunCustom">Or pick your own time</label>
+    <input type="time" id="sunCustom">
+    <p class="msg" id="msgT" aria-live="polite"></p>
+    <div class="nav"><button class="back" type="button" data-go="u">Back</button><button class="next" id="nextT" type="button">Done</button></div>
+  </section>
+
   <section class="card" id="s5" hidden>
     <h2 tabindex="-1">It's a date, beautiful.</h2>
     <p class="sub" id="stayNote"></p>
@@ -226,7 +248,7 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KEY = 'xmas-invite-answers';
-  const A = { drink: '', spot: '', spotOther: '', color: '', colorOther: '', overnight: '', tries0: 0 };
+  const A = { sunday: '', sunTime: '', drink: '', spot: '', spotOther: '', color: '', colorOther: '', overnight: '', tries0: 0 };
   try { Object.assign(A, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} };
 
@@ -382,7 +404,7 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
   const DRINKS = [
     ['Yes, let\'s drink', 'Cheers to that!'],
     ['Just a little', 'A little it is. We\'ll take it slow.'],
-    ['No drinks for me', 'No problem at all. I\'ll find us something good without alcohol.']
+    ['No drinks for me', 'No problem at all.']
   ];
   const drawDrinks = () => {
     $('drinks').innerHTML = DRINKS.map(([d]) => '<button type="button" class="chip" aria-pressed="' + (A.drink === d) + '">' + esc(d) + '</button>').join('');
@@ -403,16 +425,38 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
   $('yes3').onclick = () => { burst(); show(4); };
 
   // step 4: overnight, either answer is fine
-  const stay = v => {
-    A.overnight = v; save(); summary(); show(5);
+  const finish = () => {
+    summary(); show(5);
     $('copied').textContent = 'Sending your answers to me...';
     send("Nhica's answers", $('out').value + '\n' + $('tries').textContent).then(ok => {
       $('copied').textContent = ok ? 'Your answers were sent to me. You can also copy them.'
                                    : 'Could not send them. Copy this and send it to me so I can plan.';
     });
   };
-  $('stayYes').onclick = () => stay('yes');
-  $('stayNo').onclick = () => stay('no');
+  $('stayYes').onclick = () => { A.overnight = 'yes'; save(); finish(); };
+  $('stayNo').onclick = () => { A.overnight = 'no'; save(); show('u'); };
+
+  // no overnight: offer Sunday, Dec 20
+  $('sunNo').onclick = () => { A.sunday = 'no'; save(); finish(); };
+  $('sunYes').onclick = () => { A.sunday = 'yes'; save(); show('t'); };
+  const TIMES = ['9:00 AM', '11:00 AM', '1:00 PM', '3:00 PM', '5:00 PM', '7:00 PM'];
+  const to12 = v => { const [h, m] = v.split(':').map(Number); return ((h + 11) % 12 + 1) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
+  const drawTimes = () => {
+    $('times').innerHTML = TIMES.map(t => '<button type="button" class="chip" aria-pressed="' + (A.sunTime === t) + '">' + t + '</button>').join('');
+  };
+  $('times').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    A.sunTime = b.textContent; $('sunCustom').value = ''; save(); drawTimes(); $('msgT').textContent = '';
+  });
+  $('sunCustom').addEventListener('input', e => {
+    if (!e.target.value) return;
+    A.sunTime = to12(e.target.value); save(); drawTimes(); $('msgT').textContent = A.sunTime + ' it is.';
+  });
+  $('nextT').onclick = () => {
+    if (!A.sunTime) { $('msgT').textContent = 'Pick a time for Sunday.'; return; }
+    finish();
+  };
+  drawTimes();
 
   // summary
   function summary() {
@@ -425,10 +469,12 @@ textarea{width:100%;font:15px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;
       ['Performing', 'Yes, a song'],
       ['Overnight', A.overnight === 'yes' ? 'Yes, I can stay' : 'No, going home']
     ];
+    if (A.overnight === 'no') rows.push(['Sunday, Dec 20', A.sunday === 'yes' ? 'Yes, at ' + A.sunTime : 'No, Saturday is enough']);
     $('sum').innerHTML = rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('');
     $('stayNote').textContent = A.overnight === 'yes'
       ? 'Overnight it is. I will make sure you are comfortable.'
-      : 'No overnight, and that is completely okay. I will bring you home safe.';
+      : 'No overnight, and that is completely okay. I will bring you home safe.' +
+        (A.sunday === 'yes' ? ' See you again on Sunday at ' + A.sunTime + '.' : '');
     $('out').value = 'Yes to our Saturday date!\n' + rows.map(([k, v]) => k + ': ' + v).join('\n');
     const t = A.tries0;
     $('tries').textContent = t ? 'You tried to say no ' + t + (t === 1 ? ' time' : ' times') + '. You are still on the nice list.' : 'Not a single no. Officially on the nice list.';
